@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanjeebu Balaji | Junior Site Reliability Engineer</title>
+  <meta name="description" content="Portfolio of Sanjeebu Balaji, a 2026 Electronics and Communication graduate who builds site reliability, DevOps and production support skills through hands-on labs.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b3df5'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23ffc53d'%3ESB%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true">SB</span>Sanjeebu Balaji</a>
+    <nav aria-label="Main">
+      <a href="#demo">Outage demo</a>
+      <a href="#why">Why me</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn small yellow" href="balaji_apple_sre_resume.pdf" download>Download resume</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="open-badge"><span class="dot" aria-hidden="true"></span>Open to junior SRE, DevOps, production support and systems roles</p>
+      <h1>Hi, I'm Sanjeebu. I break systems on purpose so I can learn to keep them running.</h1>
+      <p class="lead">I'm a 2026 Electronics and Communication graduate from Hyderabad. I have no job experience yet, so I built labs instead: I cause failures on Linux servers, containers and databases, find the root cause, and add alerts and scripts so the next one is caught sooner.</p>
+      <div class="actions">
+        <a class="btn violet" href="#projects">See my work</a>
+        <a class="btn outline" href="mailto:sanjeevibalaji9040@gmail.com">Email me</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <figure class="portrait">
+        <img id="photo" src="photo.jpeg" alt="Portrait of Sanjeebu Balaji" width="803" height="1039">
+      </figure>
+    </div>
+  </section>
+
+  <!-- PROOF NUMBERS -->
+  <section class="proof wrap" aria-label="Work at a glance">
+    <ul>
+      <li class="tile t-violet"><strong>4</strong><span>hands-on lab projects, each one built around a failure I caused</span></li>
+      <li class="tile t-coral"><strong>5</strong><span>Linux failures traced to their root cause, with an RCA report for each</span></li>
+      <li class="tile t-mint"><strong>3</strong><span>manual checks replaced by Bash and cron scripts</span></li>
+      <li class="tile t-sky"><strong>8.5</strong><span>CGPA in B.Tech Electronics and Communication, 2026</span></li>
+    </ul>
+  </section>
+
+  <!-- WHY ME -->
+  <section class="why wrap" id="why">
+    <h2>What a team gets when they hire me</h2>
+    <div class="why-grid">
+      <article class="why-card">
+        <span class="icon i-violet" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+        </span>
+        <h3>I look for the cause, not just the symptom</h3>
+        <p>In my incident lab I traced five different failures back to their root cause and wrote a short RCA for each one.</p>
+      </article>
+      <article class="why-card">
+        <span class="icon i-coral" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+        </span>
+        <h3>I automate the boring checks</h3>
+        <p>Disk alerts, log rotation and service restarts that I used to check by hand now run from Bash and cron.</p>
+      </article>
+      <article class="why-card">
+        <span class="icon i-mint" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+        </span>
+        <h3>I test that alerts really fire</h3>
+        <p>I caused crash loops and a bad release on purpose to confirm that my alerts and my rollback worked.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="demo" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <div class="demo-panel">
+        <div class="demo-head">
+          <div>
+            <h2 id="demo-title">Try an outage</h2>
+            <p>This is simulated latency for a sample web service. Break it, watch the alert fire, then apply the fix. The numbers are made up for the demo.</p>
+          </div>
+          <div class="status" id="status" data-state="healthy" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="status-text">Healthy. p95 latency is under 500 ms.</span>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="chart" class="chart" viewBox="0 0 600 200" role="img" aria-label="Live chart of simulated p95 latency with a 500 millisecond alert threshold" preserveAspectRatio="none">
+            <line id="threshold" x1="0" x2="600" y1="0" y2="0" />
+            <polyline id="area" points="" />
+            <polyline id="line" points="" />
+          </svg>
+          <span id="threshold-label" class="threshold-label">500 ms alert threshold</span>
+        </div>
+
+        <div class="demo-foot">
+          <div class="controls" role="group" aria-label="Failure to inject">
+            <button type="button" class="btn small coral cue" data-fail="cpu">CPU spike</button>
+            <button type="button" class="btn small coral" data-fail="disk">Disk full</button>
+            <button type="button" class="btn small coral" data-fail="pod">Pod crash loop</button>
+            <button type="button" class="btn small mint" id="fix" disabled>Apply fix</button>
+          </div>
+          <dl class="readout">
+            <div><dt>Current p95</dt><dd id="r-now">120 ms</dd></div>
+            <div><dt>Detected after</dt><dd id="r-detect">no incident yet</dd></div>
+            <div><dt>Recovered after</dt><dd id="r-recover">no incident yet</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects wrap" id="projects">
+    <h2>Projects</h2>
+    <p class="section-note">Every project is a personal lab, written like a short incident report: what I broke, how I found it, and what I built afterwards.</p>
+
+    <article class="project p-violet">
+      <header class="project-head">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0"/></svg>
+        </span>
+        <div>
+          <h3>SRE Incident Response Lab</h3>
+          <ul class="tags"><li>Linux</li><li>Bash</li><li>Python</li><li>Prometheus</li><li>Grafana</li><li>Splunk</li></ul>
+        </div>
+      </header>
+      <ol class="steps">
+        <li><span class="step-title">What I broke</span><p>Five failures on a Linux VM: high CPU, disk full, memory pressure, a crashed service and a DNS failure.</p></li>
+        <li><span class="step-title">How I found the cause</span><p>Traced each one with top, df, journalctl and the logs, and sent the logs to Splunk for searching.</p></li>
+        <li><span class="step-title">What I built</span><p>SLIs and SLOs, a runbook and an RCA report for every scenario, Bash and cron automation, and a small Python script that flags error spikes using a rolling average.</p></li>
+      </ol>
+      <p class="result"><strong>Result:</strong> 3 manual checks replaced by scripts, and a written runbook for each failure.</p>
+    </article>
+
+    <article class="project p-coral">
+      <header class="project-head">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><circle cx="12" cy="12" r="3"/></svg>
+        </span>
+        <div>
+          <h3>Kubernetes Monitoring Project</h3>
+          <ul class="tags"><li>Kubernetes</li><li>Helm</li><li>Prometheus</li><li>Grafana</li></ul>
+        </div>
+      </header>
+      <ol class="steps">
+        <li><span class="step-title">What I broke</span><p>Crash loops and out-of-memory kills in a 3-service application.</p></li>
+        <li><span class="step-title">How I found the cause</span><p>Used kubectl logs and describe, then checked that each alert fired when it should.</p></li>
+        <li><span class="step-title">What I built</span><p>A Helm deployment with health probes and a Horizontal Pod Autoscaler, plus Grafana dashboards and Prometheus alerts for latency, errors, CPU, memory and pod restarts.</p></li>
+      </ol>
+      <p class="result"><strong>Result:</strong> every alert was proven against a real failure, not just written and hoped for.</p>
+    </article>
+
+    <article class="project p-mint">
+      <header class="project-head">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg>
+        </span>
+        <div>
+          <h3>CI/CD Pipeline with Automatic Rollback</h3>
+          <ul class="tags"><li>Jenkins</li><li>Docker</li><li>GitHub</li><li>Trivy</li></ul>
+        </div>
+      </header>
+      <ol class="steps">
+        <li><span class="step-title">What I broke</span><p>Deployed a deliberately broken build to a Linux server.</p></li>
+        <li><span class="step-title">How I found the cause</span><p>A health check after deployment spotted that the new release was unhealthy.</p></li>
+        <li><span class="step-title">What I built</span><p>A GitHub-triggered Jenkins pipeline that runs tests, builds a Docker image, scans it with Trivy and deploys, then rolls back and emails an alert if the health check fails.</p></li>
+      </ol>
+      <p class="result"><strong>Result:</strong> a bad release rolled back to the last working version by itself.</p>
+    </article>
+
+    <article class="project p-sky">
+      <header class="project-head">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>
+        </span>
+        <div>
+          <h3>Database Troubleshooting Lab</h3>
+          <ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>Python</li></ul>
+        </div>
+      </header>
+      <ol class="steps">
+        <li><span class="step-title">What I broke</span><p>Slow queries, a missing index and connection exhaustion on PostgreSQL and MySQL.</p></li>
+        <li><span class="step-title">How I found the cause</span><p>Read query plans with EXPLAIN and checked the slow query logs.</p></li>
+        <li><span class="step-title">What I built</span><p>Indexes and connection limits as fixes, and a small Python ETL workflow with row-count and null checks that catches bad data after each load.</p></li>
+      </ol>
+      <p class="result"><strong>Result:</strong> slow queries fixed with indexes, and bad data caught before it spreads.</p>
+    </article>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div class="wrap">
+      <h2>Tools I work with</h2>
+      <div class="skill-grid">
+        <div class="skill-group g-violet"><h3>Linux</h3><ul><li>Ubuntu</li><li>systemd</li><li>top</li><li>df</li><li>free</li><li>journalctl</li><li>permissions</li><li>cron</li><li>grep</li><li>awk</li></ul></div>
+        <div class="skill-group g-coral"><h3>Networking</h3><ul><li>TCP/IP</li><li>DNS</li><li>HTTP/HTTPS</li><li>Load balancing</li><li>curl</li><li>dig</li><li>ping</li><li>traceroute</li><li>ss</li></ul></div>
+        <div class="skill-group g-mint"><h3>Scripting</h3><ul><li>Bash</li><li>Python</li><li>Health checks</li><li>Log parsing</li><li>Backup scripts</li></ul></div>
+        <div class="skill-group g-sky"><h3>Containers</h3><ul><li>Docker</li><li>Docker Compose</li><li>Kubernetes</li><li>Helm</li><li>kubectl</li><li>HPA</li><li>Probes</li></ul></div>
+        <div class="skill-group g-yellow"><h3>Monitoring</h3><ul><li>Prometheus</li><li>Grafana</li><li>Splunk</li><li>Alert rules</li><li>Dashboards</li><li>Latency</li><li>Error rate</li><li>CPU</li><li>Memory</li><li>Disk usage</li></ul></div>
+        <div class="skill-group g-violet"><h3>CI/CD and Git</h3><ul><li>Git</li><li>GitHub</li><li>GitHub Actions</li><li>Jenkins</li></ul></div>
+        <div class="skill-group g-coral"><h3>Databases</h3><ul><li>PostgreSQL</li><li>MySQL</li><li>SQL</li><li>EXPLAIN</li><li>Indexing</li><li>Slow query logs</li></ul></div>
+        <div class="skill-group g-mint"><h3>Cloud and IaC</h3><ul><li>AWS (EC2, S3, IAM, VPC)</li><li>Azure</li><li>Terraform</li></ul></div>
+        <div class="skill-group g-sky"><h3>Reliability practice</h3><ul><li>Incident triage</li><li>RCA</li><li>Runbooks</li><li>Post-incident reports</li><li>SLIs/SLOs</li><li>MTTD and MTTR awareness</li></ul></div>
+        <div class="skill-group g-yellow"><h3>AIOps</h3><ul><li>Anomaly detection on logs and metrics</li><li>AI-assisted log analysis</li><li>Incident summarization</li></ul></div>
+        <div class="skill-group g-violet"><h3>MLOps</h3><ul><li>MLflow</li><li>Model serving with Docker</li><li>CI/CD for ML models</li><li>Model monitoring</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="education wrap">
+    <div class="edu-card">
+      <h2>Education</h2>
+      <p class="degree">B.Tech in Electronics and Communication Engineering</p>
+      <p>Centurion University of Technology and Management, 2022 to 2026. CGPA 8.5.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div>
+        <h2>Hiring a junior SRE, DevOps or production support engineer?</h2>
+        <p>I'd like to show you how I work. Write to me or call, and I'll reply quickly. I'm based in Hyderabad, Telangana.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn yellow big" href="mailto:sanjeevibalaji9040@gmail.com">sanjeevibalaji9040@gmail.com</a>
+        <a class="btn outline-light big" href="tel:+919040505478">Call 9040505478</a>
+        <a class="btn outline-light big" href="balaji_sre_resume.pdf" download>Download resume</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p>Sanjeebu Balaji, Hyderabad, India</p></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
